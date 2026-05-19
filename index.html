@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría Enogastronómica Digital · Andorra Selected</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: rgba(212, 168, 67, 0.18);
+    --gold: #D4A843;
+    --gold-light: #F0C96A;
+    --gold-dim: rgba(212, 168, 67, 0.12);
+    --burgundy: #8B2035;
+    --wine: #6B1728;
+    --white: #F5F0E8;
+    --white-dim: rgba(245, 240, 232, 0.55);
+    --white-faint: rgba(245, 240, 232, 0.1);
+    --red-score: #C0392B;
+    --amber-score: #D68910;
+    --green-score: #1E8449;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.6;
+    cursor: default;
+  }
+
+  /* NAVIGATION DOTS */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(212,168,67,0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .nav-dot.active {
+    background: var(--gold);
+    transform: scale(1.5);
+  }
+
+  /* SLIDE BASE */
+  .slide {
+    scroll-snap-align: start;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-inner {
+    max-width: 1100px;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .slide-inner.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* DECORATIVE */
+  .bg-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+  }
+  .gold-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px 0;
+  }
+  .gold-line.center { margin: 20px auto; }
+
+  /* TYPOGRAPHY */
+  .kicker {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  h1.hero-title {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 92px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+  }
+  h1.hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  h2.section-title em { font-style: italic; color: var(--gold-light); }
+  h3.card-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .body-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--white-dim);
+    font-weight: 300;
+  }
+  .body-text strong { color: var(--white); font-weight: 500; }
+
+  /* SLIDE 1 — PORTADA */
+  #slide-0 { background: var(--black); }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.28;
+    filter: saturate(0.7) brightness(0.85);
+    z-index: 0;
+  }
+  #slide-0 .slide-inner { position: relative; z-index: 2; }
+  #slide-0 .score-global { position: absolute; z-index: 2; }
+  #slide-0 .bg-accent {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(139,32,53,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #slide-0 .bg-accent-2 {
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+  }
+  .hero-badge .dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .brand-tag {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+  }
+  .score-global {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .score-ring-wrap {
+    position: relative;
+    width: 160px;
+    height: 160px;
+  }
+  .score-ring-wrap svg {
+    transform: rotate(-90deg);
+  }
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--amber-score);
+  }
+  .score-denom {
+    font-size: 11px;
+    color: var(--white-dim);
+    letter-spacing: 0.1em;
+  }
+  .score-label {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 10px;
+  }
+
+  /* SLIDE 2 — RESUMEN */
+  #slide-1 { background: var(--dark); }
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .score-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .score-card:hover { border-color: var(--gold); }
+  .score-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .score-card.red::before { background: var(--red-score); }
+  .score-card.amber::before { background: var(--amber-score); }
+  .score-card.wine::before { background: var(--burgundy); }
+  .score-num-card {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1;
+    margin: 12px 0 4px;
+  }
+  .score-num-card.red { color: var(--red-score); }
+  .score-num-card.amber { color: var(--amber-score); }
+  .score-num-card.wine { color: #C0547A; }
+  .score-area-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .score-emoji { font-size: 22px; margin-bottom: 4px; }
+  .score-bar-wrap { width: 100%; height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; margin-top: 12px; }
+  .score-bar { height: 3px; border-radius: 2px; }
+  .score-bar.red { background: var(--red-score); }
+  .score-bar.amber { background: var(--amber-score); }
+  .score-bar.wine { background: #C0547A; }
+
+  .summary-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 12px;
+  }
+
+  /* SLIDE 3 — ESTADO ACTUAL */
+  #slide-2 { background: var(--black); }
+  .current-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 36px;
+    align-items: start;
+  }
+  .web-mockup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  .mockup-bar {
+    background: #1a1a1a;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mockup-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .mockup-url {
+    background: #222;
+    flex: 1;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 10px;
+    color: var(--white-dim);
+    letter-spacing: 0.05em;
+  }
+  .mockup-body { padding: 20px; }
+  .mockup-hero {
+    background: linear-gradient(135deg, #1a1a1a, #222);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 3px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+    color: var(--white-dim);
+    font-size: 11px;
+    font-style: italic;
+  }
+  .mockup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .mockup-card {
+    background: #1e1e1e;
+    border-radius: 2px;
+    padding: 8px;
+    font-size: 9px;
+    color: var(--white-dim);
+  }
+  .mockup-card-img {
+    background: #2a2a2a;
+    height: 28px;
+    border-radius: 1px;
+    margin-bottom: 4px;
+  }
+  .findings-list { display: flex; flex-direction: column; gap: 12px; }
+  .finding-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .finding-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .finding-text { font-size: 13px; color: var(--white-dim); line-height: 1.5; }
+  .finding-text strong { color: var(--white); }
+
+  /* SLIDE 4 — NARRATIVA */
+  #slide-3 { background: var(--dark); }
+  .diag-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 36px;
+  }
+  .diag-score-badge {
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+  }
+  .diag-score-badge .num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .diag-score-badge .den {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--white-dim);
+  }
+  .diag-score-badge.red { border-color: var(--red-score); color: var(--red-score); }
+  .diag-score-badge.red .den { color: rgba(192,57,43,0.6); }
+  .issues-opps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .io-col-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .io-col-title.issue { color: var(--red-score); }
+  .io-col-title.opp { color: #27AE60; }
+  .io-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .io-item::before {
+    content: attr(data-icon);
+    flex-shrink: 0;
+    font-size: 13px;
+    margin-top: 1px;
+  }
+
+  /* SLIDE 5 — ENOTURISMO */
+  #slide-4 { background: var(--black); }
+  .wine-zero {
+    text-align: center;
+    padding: 36px;
+    background: var(--card);
+    border: 1px solid rgba(139,32,53,0.35);
+    border-radius: 6px;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .wine-zero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(139,32,53,0.08) 0%, transparent 70%);
+  }
+  .wine-zero-num {
+    font-family: var(--serif);
+    font-size: 96px;
+    font-weight: 300;
+    color: var(--burgundy);
+    line-height: 1;
+    position: relative;
+  }
+  .wine-zero-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white-dim);
+    margin-top: 6px;
+    position: relative;
+  }
+  .wine-opps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .wine-opp-card {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .wine-opp-icon { font-size: 24px; margin-bottom: 10px; }
+  .wine-opp-title { font-family: var(--serif); font-size: 17px; margin-bottom: 6px; }
+  .wine-opp-text { font-size: 12px; color: var(--white-dim); line-height: 1.6; }
+
+  /* SLIDE 6 — UX */
+  #slide-5 { background: var(--dark); }
+  .ux-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 36px;
+  }
+  .ux-col { }
+  .ux-col-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+  .ux-col-label.before { background: rgba(192,57,43,0.15); color: var(--red-score); }
+  .ux-col-label.after { background: rgba(39,174,96,0.12); color: #27AE60; }
+  .ux-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .ux-item.absent { background: rgba(192,57,43,0.07); color: rgba(245,240,232,0.5); border: 1px solid rgba(192,57,43,0.15); }
+  .ux-item.present { background: rgba(39,174,96,0.07); color: var(--white-dim); border: 1px solid rgba(39,174,96,0.2); }
+  .ux-item .tick { font-size: 14px; flex-shrink: 0; }
+
+  /* SLIDE 7 — WINE INTELLIGENCE */
+  #slide-6 { background: var(--black); }
+  .wi-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    background: linear-gradient(135deg, rgba(212,168,67,0.1), rgba(212,168,67,0.03));
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 32px;
+  }
+  .wi-logo-box {
+    width: 56px; height: 56px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .wi-title { font-family: var(--serif); font-size: 24px; }
+  .wi-subtitle { font-size: 12px; color: var(--white-dim); }
+  .wi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .wi-card {
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wi-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .wi-source {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .wi-stat {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .wi-stat-label {
+    font-size: 11px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+  .wi-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .wi-action {
+    padding: 12px 14px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(212,168,67,0.25);
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--gold-light);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* SLIDE 8 — ROADMAP */
+  #slide-7 { background: var(--dark); }
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 36px;
+  }
+  .roadmap-phase {
+    background: var(--card);
+    padding: 28px 24px;
+  }
+  .phase-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase-label.p1 { color: var(--gold); }
+  .phase-label.p2 { color: #E67E22; }
+  .phase-label.p3 { color: #27AE60; }
+  .phase-time {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-items { display: flex; flex-direction: column; gap: 8px; }
+  .phase-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--white-dim);
+    line-height: 1.4;
+  }
+  .phase-item .p-icon { flex-shrink: 0; font-size: 13px; }
+  .priority-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+  .priority-badge.alta { background: rgba(192,57,43,0.15); color: var(--red-score); }
+  .priority-badge.media { background: rgba(214,137,16,0.15); color: var(--amber-score); }
+  .priority-badge.larga { background: rgba(39,174,96,0.12); color: #27AE60; }
+
+  /* SLIDE 9 — CTA */
+  #slide-8 { background: var(--black); }
+  #slide-8 .bg-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cta-box {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .cta-brand {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(40px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-body {
+    font-size: 15px;
+    color: var(--white-dim);
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-pills {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .cta-pill {
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--white-dim);
+    letter-spacing: 0.08em;
+  }
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--gold), #B8901F);
+    border: none;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--black);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .cta-button:hover { opacity: 0.85; }
+  .cta-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+  }
+  .final-credits {
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 11px;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.1em;
+  }
+  .final-credits span { letter-spacing: 0.15em; }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--burgundy));
+    transition: width 0.2s;
+    z-index: 200;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .slide { padding: 50px 28px; }
+    .scores-grid { grid-template-columns: repeat(3, 1fr); }
+    .issues-opps, .ux-compare, .wi-grid, .wine-opps { grid-template-columns: 1fr; }
+    .roadmap { grid-template-columns: 1fr; }
+    .current-grid { grid-template-columns: 1fr; }
+    .score-global { display: none; }
+    .wi-actions { grid-template-columns: 1fr; }
+    .summary-intro { grid-template-columns: 1fr; }
+    .nav-dots { display: none; }
+    html { scroll-snap-type: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="nav-dots" id="navDots"></nav>
+
+<!-- ===================== SLIDE 0 — PORTADA ===================== -->
+<section class="slide" id="slide-0">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="barrel_hero.mp4" type="video/mp4">
+  </video>
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-accent"></div>
+  <div class="bg-accent-2"></div>
+
+  <div class="slide-inner">
+    <p class="kicker">Guardian of Wine · Consultoría Enogastronómica Digital · 2025</p>
+    <h1 class="hero-title">
+      Auditoría<br>
+      <em>Gastronómica</em><br>
+      Digital
+    </h1>
+    <div class="gold-line"></div>
+    <p class="body-text" style="max-width:520px; font-size:16px; margin-bottom:28px;">
+      Análisis estratégico de la comunicación y presencia digital de la oferta gastronómica de <strong>Andorra Selected</strong>. Una mirada experta desde 20 años de consultoría enoturística.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-badge"><span class="dot"></span>Andorra Selected · andorraselected.com</div>
+      <div class="hero-badge"><span class="dot"></span>14 restaurantes analizados</div>
+      <div class="hero-badge"><span class="dot"></span>Wine Intelligence App</div>
+    </div>
+    <div style="margin-top:20px;">
+      <span class="brand-tag">by Carlos Águila · Guardian of Wine</span>
+    </div>
+  </div>
+
+  <div class="score-global">
+    <div class="score-ring-wrap">
+      <svg width="160" height="160" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="66" fill="none" stroke="rgba(212,168,67,0.1)" stroke-width="8"/>
+        <circle cx="80" cy="80" r="66" fill="none" stroke="#D68910" stroke-width="8"
+          stroke-dasharray="415" stroke-dashoffset="249" stroke-linecap="round" id="scoreCircle"/>
+      </svg>
+      <div class="score-center">
+        <span class="score-num">4.1</span>
+        <span class="score-denom">/ 10</span>
+      </div>
+    </div>
+    <p class="score-label">Score Global</p>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 1 — RESUMEN EJECUTIVO ===================== -->
+<section class="slide" id="slide-1">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Resumen Ejecutivo</p>
+    <div class="summary-intro">
+      <div>
+        <h2 class="section-title">El diagnóstico<br>en <em>5 áreas</em></h2>
+      </div>
+      <div style="display:flex;align-items:center;">
+        <p class="body-text">
+          La plataforma dispone de una base sólida de establecimientos de calidad, algunos con estrella Michelin o mención de Guía Repsol. Sin embargo, la <strong>capa de comunicación digital es muy superficial</strong> para el potencial que representa la gastronomía andorrana como producto turístico premium.
+        </p>
+      </div>
+    </div>
+
+    <div class="scores-grid">
+      <div class="score-card red">
+        <div class="score-emoji">📖</div>
+        <div class="score-area-label">Narrativa &<br>Storytelling</div>
+        <div class="score-num-card red">2.5</div>
+        <div class="score-bar-wrap"><div class="score-bar red" style="width:25%"></div></div>
+      </div>
+      <div class="score-card wine">
+        <div class="score-emoji">🍷</div>
+        <div class="score-area-label">Enogastronomía<br>& Maridaje</div>
+        <div class="score-num-card wine">1.0</div>
+        <div class="score-bar-wrap"><div class="score-bar wine" style="width:10%"></div></div>
+      </div>
+      <div class="score-card amber">
+        <div class="score-emoji">🖥️</div>
+        <div class="score-area-label">UX &<br>Arquitectura</div>
+        <div class="score-num-card amber">4.5</div>
+        <div class="score-bar-wrap"><div class="score-bar amber" style="width:45%"></div></div>
+      </div>
+      <div class="score-card red">
+        <div class="score-emoji">🔍</div>
+        <div class="score-area-label">SEO &<br>Contenido</div>
+        <div class="score-num-card red">3.0</div>
+        <div class="score-bar-wrap"><div class="score-bar red" style="width:30%"></div></div>
+      </div>
+      <div class="score-card red">
+        <div class="score-emoji">📊</div>
+        <div class="score-area-label">Datos &<br>Inteligencia</div>
+        <div class="score-num-card red">2.0</div>
+        <div class="score-bar-wrap"><div class="score-bar red" style="width:20%"></div></div>
+      </div>
+    </div>
+
+    <p class="body-text" style="margin-top:24px; padding:16px 20px; border:1px solid var(--border); border-radius:3px; border-left: 3px solid var(--gold);">
+      💡 <strong>Oportunidad clave:</strong> Andorra tiene todo para posicionarse como destino gastronómico de alto nivel en los Pirineos — altitud, producto km0, chefs con estrella Michelin, y una identidad cultural propia. La web actual no lo comunica en absoluto.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 2 — ESTADO ACTUAL ===================== -->
+<section class="slide" id="slide-2">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Diagnóstico · Estado Actual</p>
+    <h2 class="section-title">Lo que <em>existe hoy</em></h2>
+    <div class="gold-line"></div>
+
+    <div class="current-grid">
+      <div>
+        <div class="web-mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#ff5f57"></div>
+            <div class="mockup-dot" style="background:#ffbd2e"></div>
+            <div class="mockup-dot" style="background:#28ca41"></div>
+            <div class="mockup-url">andorraselected.com/es/experiencias/gastronomia/</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-hero" style="padding:0;border:none;background:none;margin-bottom:10px;">
+              <img src="https://andorraselected.com/Images/gastronomia.webp" 
+                   alt="Gastronomía Andorra Selected"
+                   style="width:100%;height:80px;object-fit:cover;border-radius:3px;opacity:0.7;display:block;">
+              <p style="font-size:9px;color:rgba(245,240,232,0.35);text-align:center;margin-top:5px;font-style:italic;">
+                Sin texto introductorio · Sin narrativa territorial
+              </p>
+            </div>
+            <div class="mockup-grid">
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/ibaya_francis_paniego.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Ibaya ⭐</div>
+                  <div style="font-size:8px;opacity:0.35;">1 línea. Sin precio.</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/koy_hermitage_hideki_matsuhisa.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Koy Hermitage</div>
+                  <div style="font-size:8px;opacity:0.35;">Sin mapa ni reserva</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/diamant_espai_gastronomic.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Diamant · Jubany</div>
+                  <div style="font-size:8px;opacity:0.35;">Sin vino. Sin maridaje.</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/bruna_restaurant.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Bruna · Gascons</div>
+                  <div style="font-size:8px;opacity:0.35;">Sin filtros. Sin rating.</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/restaurant_sol_neu.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Sol i Neu ✦ Michelin</div>
+                  <div style="font-size:8px;opacity:0.35;">Sin chef. Sin historia.</div>
+                </div>
+              </div>
+              <div class="mockup-card" style="padding:0;overflow:hidden;border-radius:3px;">
+                <img src="https://andorraselected.com/Images/restaurant_bec_nou_concepte_dalta_cuina.webp" 
+                     style="width:100%;height:42px;object-fit:cover;display:block;opacity:0.75;">
+                <div style="padding:5px 6px;">
+                  <div style="font-size:9px;font-weight:500;color:rgba(245,240,232,0.8);">Beç</div>
+                  <div style="font-size:8px;opacity:0.35;">+ 8 más igual</div>
+                </div>
+              </div>
+            </div>
+            <p style="font-size:9px; color:rgba(245,240,232,0.22); margin-top:10px; text-align:center; letter-spacing:0.08em;">Imágenes reales · andorraselected.com · Sin filtros · Sin vino · Sin storytelling</p>
+          </div>
+        </div>
+        <p class="body-text" style="font-size:12px; margin-top:10px; text-align:center; opacity:0.5">Recreación conceptual · andorraselected.com</p>
+      </div>
+
+      <div class="findings-list">
+        <div class="finding-item">
+          <span class="finding-icon">✅</span>
+          <div class="finding-text"><strong>14 restaurantes curados</strong> — selección de calidad con nombres relevantes (Ibaya Michelin, Bruna, Diamant Nandu Jubany, Koy Hermitage Hideki Matsuhisa)</div>
+        </div>
+        <div class="finding-item">
+          <span class="finding-icon">✅</span>
+          <div class="finding-text"><strong>4 idiomas disponibles</strong> — ca/es/fr/en. Buena base para mercado internacional.</div>
+        </div>
+        <div class="finding-item">
+          <span class="finding-icon">⚠️</span>
+          <div class="finding-text"><strong>Descripciones de 1-2 líneas</strong> genéricas. "Producto fresco y de proximidad" se repite sin diferenciación real entre establecimientos.</div>
+        </div>
+        <div class="finding-item">
+          <span class="finding-icon">❌</span>
+          <div class="finding-text"><strong>Cero contexto gastronómico territorial.</strong> No hay texto introductorio sobre la gastronomía de Andorra como destino.</div>
+        </div>
+        <div class="finding-item">
+          <span class="finding-icon">❌</span>
+          <div class="finding-text"><strong>Sin filtros, sin mapa, sin precios, sin reservas</strong> directas, sin ratings de Google/TripAdvisor, sin horarios, sin menú degustación.</div>
+        </div>
+        <div class="finding-item">
+          <span class="finding-icon">❌</span>
+          <div class="finding-text"><strong>El vino no existe.</strong> Ninguna mención a maridajes, cartas de vinos, bodegas de la zona ni a la pequeña pero interesante viticultura de altura andorrana.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 3 — NARRATIVA ===================== -->
+<section class="slide" id="slide-3">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Área 01 · Diagnóstico</p>
+    <div class="diag-header">
+      <div class="diag-score-badge red">
+        <span class="num">2.5</span>
+        <span class="den">/10</span>
+      </div>
+      <div>
+        <h2 class="section-title">Narrativa &<br><em>Storytelling</em></h2>
+        <p class="body-text" style="margin-top:8px; max-width:580px;">La gastronomía de alta montaña pirenaica es una historia extraordinaria que está sin contar. El turista gastronómico de alto valor no compra restaurantes: <strong>compra experiencias, territorios, emociones.</strong></p>
+      </div>
+    </div>
+
+    <div class="issues-opps">
+      <div>
+        <p class="io-col-title issue">⚠️ &nbsp; Problemas detectados</p>
+        <div class="io-item" data-icon="—">Descripciones intercambiables: "producto fresco", "cocina de proximidad", "paladares exigentes" se repiten sin identidad propia</div>
+        <div class="io-item" data-icon="—">Sin historia del chef ni de la filosofía culinaria real de cada espacio</div>
+        <div class="io-item" data-icon="—">Sin contexto territorial: Andorra como nación gastronómica con identidad propia, entre Francia y España</div>
+        <div class="io-item" data-icon="—">Sin hilo conductor entre los restaurantes: no hay concepto de "ruta gastronómica"</div>
+        <div class="io-item" data-icon="—">Sin menciones a productores locales, mercados, estacionalidad, o producto de altura</div>
+        <div class="io-item" data-icon="—">El único dato diferenciador visible es la estrella Michelin de Ibaya — y apenas se explotaoaa</div>
+      </div>
+      <div>
+        <p class="io-col-title opp">✦ &nbsp; Oportunidades estratégicas</p>
+        <div class="io-item" data-icon="→">Construir el relato de "Gastronomía de alta montaña": altitud 1.000–2.500m, microclima único, producto pirenaico (trucha, cordero, setas, miel)</div>
+        <div class="io-item" data-icon="→">Ficha extendida por restaurante: historia del chef, productos estrella, temporada recomendada, maridaje propuesto</div>
+        <div class="io-item" data-icon="→">Sección editorial tipo revista: "Por qué Andorra es el secreto mejor guardado de la gastronomía pirenaica"</div>
+        <div class="io-item" data-icon="→">Rutas temáticas combinadas: Gastronomía + Nieve, Gastronomía + Senderismo, Gastronomía + Bienestar</div>
+        <div class="io-item" data-icon="→">Testimonios de chefs en primera persona — Marc Gascons, Francis Paniego, Hideki Matsuhisa ya son embajadores naturales</div>
+        <div class="io-item" data-icon="→">Calendário gastronómico estacional: "Qué comer en Andorra en cada época del año"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 4 — ENOGASTRONOMÍA ===================== -->
+<section class="slide" id="slide-4">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Área 02 · Diagnóstico — El Gran Vacío</p>
+    <h2 class="section-title"><em>El vino</em> no existe<br>en Andorra Selected</h2>
+    <div class="gold-line"></div>
+
+    <div class="wine-zero">
+      <div class="wine-zero-num">0</div>
+      <div class="wine-zero-label">menciones al vino en toda la sección de gastronomía</div>
+      <!-- Strip of real restaurant images as silent witnesses -->
+      <div style="display:flex;gap:6px;margin-top:18px;justify-content:center;position:relative;z-index:1;">
+        <img src="https://andorraselected.com/Images/restaurant_celler_den_toni.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/ibaya_francis_paniego.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/koy_hermitage_hideki_matsuhisa.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/diamant_espai_gastronomic.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/bruna_restaurant.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/restaurant_sol_neu.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+        <img src="https://andorraselected.com/Images/odetti_bistro.webp" style="width:80px;height:52px;object-fit:cover;border-radius:2px;opacity:0.45;filter:grayscale(0.4);">
+      </div>
+      <p style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.2);margin-top:10px;position:relative;z-index:1;">Restaurantes de primer nivel. Historia enológica: ninguna.</p>
+    </div>
+
+    <div class="wine-opps">
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">🏔️</div>
+        <div class="wine-opp-title">Viticultura de altura</div>
+        <div class="wine-opp-text">Andorra tiene producción vitivinícola propia, pequeña pero con una narrativa de altitud y singularidad únicos. No existe ni una referencia en toda la web.</div>
+      </div>
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">🍽️</div>
+        <div class="wine-opp-title">Maridajes propuestos</div>
+        <div class="wine-opp-text">Ningún restaurante tiene maridaje sugerido. Una ficha con "3 vinos para acompañar este menú" aumentaría la percepción de valor y el ticket medio del visitante.</div>
+      </div>
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">🗺️</div>
+        <div class="wine-opp-title">Ruta enogastronómica</div>
+        <div class="wine-opp-text">La proximidad con DO Empordà, DO Costers del Segre y DO Navarra no se menciona ni se aprovecha. Una "ruta de fronteras vinícolas" es contenido turístico de primer nivel.</div>
+      </div>
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">🎯</div>
+        <div class="wine-opp-title">Sumiller como personaje</div>
+        <div class="wine-opp-text">Varios de estos restaurantes tienen sumilleres de nivel. Hacer visible su rol en la experiencia es diferenciador y alinea con tendencias premium del enoturismo europeo.</div>
+      </div>
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">📱</div>
+        <div class="wine-opp-title">Wine Intelligence App</div>
+        <div class="wine-opp-text">Con los datos de Google Maps y TripAdvisor de todos los locales, podemos construir un ranking de valor percibido, identificar gaps y tendencias de búsqueda del visitante enogastronómico.</div>
+      </div>
+      <div class="wine-opp-card">
+        <div class="wine-opp-icon">💎</div>
+        <div class="wine-opp-title">Experiencias premium</div>
+        <div class="wine-opp-text">Cenas maridadas en bodega, noches gastronómicas en refugio de montaña, desayunos de producto local con cava de proximidad. Ninguna experiencia combinada existe en la plataforma.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 5 — UX ===================== -->
+<section class="slide" id="slide-5">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Área 03 · Diagnóstico</p>
+    <h2 class="section-title">UX & <em>Arquitectura</em><br>de Información</h2>
+    <div class="gold-line"></div>
+    <p class="body-text" style="margin-bottom: 8px;">El turista gastronómico de 2025 decide en segundos. Necesita precio orientativo, valoraciones reales, ubicación en mapa y reserva en menos de 3 clics. La web actual requiere 4+ páginas para encontrar información básica.</p>
+
+    <div class="ux-compare">
+      <div class="ux-col">
+        <span class="ux-col-label before">Estado actual</span>
+        <div class="ux-item absent"><span class="tick">✗</span>Filtros por tipo de cocina, precio o zona</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Mapa interactivo de restaurantes</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Precio orientativo (€ / €€ / €€€)</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Horarios y días de apertura</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Botón de reserva directa (OpenTable, TheFork…)</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Ratings de Google Maps / TripAdvisor visibles</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Menú digital o carta accesible</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Etiquetas de experiencia (Romántico, Familiar, Negocio…)</div>
+        <div class="ux-item absent"><span class="tick">✗</span>Distancia desde punto de interés (hotel, estación de ski)</div>
+      </div>
+      <div class="ux-col">
+        <span class="ux-col-label after">Propuesta mejorada</span>
+        <div class="ux-item present"><span class="tick">✓</span>Filtros multidimensionales: tipo, precio, zona, reconocimientos</div>
+        <div class="ux-item present"><span class="tick">✓</span>Mapa integrado con clústers por parroquia</div>
+        <div class="ux-item present"><span class="tick">✓</span>Ticker de precio: menú degustación desde €XX</div>
+        <div class="ux-item present"><span class="tick">✓</span>Disponibilidad y horarios en ficha</div>
+        <div class="ux-item present"><span class="tick">✓</span>CTA de reserva integrado o enlace directo al sistema del restaurante</div>
+        <div class="ux-item present"><span class="tick">✓</span>Stars de Google + nota TripAdvisor sincronizadas (Wine Intelligence)</div>
+        <div class="ux-item present"><span class="tick">✓</span>PDF / enlace a carta digital o menú estacional</div>
+        <div class="ux-item present"><span class="tick">✓</span>Badges emocionales para filtrado intuitivo</div>
+        <div class="ux-item present"><span class="tick">✓</span>Calculadora de distancia desde tu alojamiento</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 6 — WINE INTELLIGENCE ===================== -->
+<section class="slide" id="slide-6">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Área 05 · Activo Estratégico</p>
+    <h2 class="section-title"><em>Wine Intelligence App</em><br>El dato que cambia todo</h2>
+    <div class="gold-line"></div>
+
+    <div class="wi-header">
+      <div class="wi-logo-box">🧠</div>
+      <div>
+        <div class="wi-title">Wine Intelligence — Guardian of Wine</div>
+        <div class="wi-subtitle">Acceso completo a datos de Google Maps + TripAdvisor de todos los comercios gastronómicos del destino. Una ventaja competitiva que ningún consultor sin esta herramienta puede ofrecer.</div>
+      </div>
+    </div>
+
+    <div class="wi-grid">
+      <div class="wi-card">
+        <div class="wi-source">Google Maps Data</div>
+        <div class="wi-stat">14</div>
+        <div class="wi-stat-label">restaurantes con datos de rating, reseñas, horarios y categorías disponibles para análisis comparativo en tiempo real</div>
+      </div>
+      <div class="wi-card">
+        <div class="wi-source">TripAdvisor Intelligence</div>
+        <div class="wi-stat">100%</div>
+        <div class="wi-stat-label">cobertura del listado de Andorra Selected en TripAdvisor — podemos ver exactamente qué dice el visitante real de cada experiencia</div>
+      </div>
+      <div class="wi-card">
+        <div class="wi-source">Análisis de Benchmarks</div>
+        <div class="wi-stat">+40</div>
+        <div class="wi-stat-label">restaurantes gastronómicos del entorno pirenaico (Francia, Cataluña) para posicionar la oferta andorrana en el contexto regional</div>
+      </div>
+    </div>
+
+    <div class="wi-actions">
+      <div class="wi-action">🎯 Ranking de valor percibido por restaurante</div>
+      <div class="wi-action">📈 Tendencias de búsqueda del turista enogastronómico</div>
+      <div class="wi-action">🔍 Keywords reales que usa el visitante en reseñas</div>
+      <div class="wi-action">⚡ Gaps de comunicación vs competencia pirenaica</div>
+      <div class="wi-action">📍 Mapeo de concentración de reseñas por parroquia</div>
+      <div class="wi-action">🍷 Detección de menciones "vino", "maridaje", "bodega" en reseñas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 7 — ROADMAP ===================== -->
+<section class="slide" id="slide-7">
+  <div class="bg-grain"></div>
+  <div class="slide-inner">
+    <p class="kicker">Plan de Acción · Tres Fases</p>
+    <h2 class="section-title">De directorio<br>a <em>destino gastronómico</em></h2>
+    <div class="gold-line"></div>
+    <p class="body-text" style="margin-bottom:0">Un plan realista y progresivo para transformar la comunicación gastronómica de Andorra Selected en una referencia del turismo enogastronómico pirenaico.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-phase">
+        <div class="phase-label p1">Fase 01</div>
+        <div class="phase-time">Meses 1–2<br><span style="font-family:var(--sans); font-size:14px; color:var(--white-dim)">Fundación digital</span></div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="p-icon">◆</span>Auditoría completa con Wine Intelligence App (14 restaurantes)</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Redacción de fichas mejoradas: historia, producto estrella, menú tipo, precio y acceso</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Integración de ratings Google Maps en ficha de cada restaurante</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Texto editorial introductorio: "La gastronomía de Andorra, entre dos países y una identidad propia"</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Filtros básicos: precio, zona, tipo de cocina</div>
+        </div>
+        <span class="priority-badge alta">Prioridad Alta</span>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="phase-label p2">Fase 02</div>
+        <div class="phase-time">Meses 3–5<br><span style="font-family:var(--sans); font-size:14px; color:var(--white-dim)">Identidad enoturística</span></div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="p-icon">◆</span>Sección "Vino & Gastronomía": maridajes, bodegas de proximidad, carta de vinos destacada</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Mapa interactivo por parroquias con tipología de restaurante</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Rutas temáticas combinadas (ski + gastronomía, montaña + vino, bienestar + cocina de altura)</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Sección "Productores de Andorra": quesos, embutidos, miel, trucha de altura, hongos</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Contenido para RRSS: calendario gastronómico estacional</div>
+        </div>
+        <span class="priority-badge media">Prioridad Media</span>
+      </div>
+
+      <div class="roadmap-phase">
+        <div class="phase-label p3">Fase 03</div>
+        <div class="phase-time">Meses 6–12<br><span style="font-family:var(--sans); font-size:14px; color:var(--white-dim)">Posicionamiento premium</span></div>
+        <div class="phase-items">
+          <div class="phase-item"><span class="p-icon">◆</span>Experiencias enogastronómicas bookables: cenas maridadas, eventos con chefs, catas con sumiller</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Guía Gastronómica de Andorra (PDF descargable / digital): posicionamiento de referencia</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Sistema de reservas integrado (TheFork / OpenTable API)</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Blog editorial mensual con SEO específico para enoturismo pirenaico</div>
+          <div class="phase-item"><span class="p-icon">◆</span>Seguimiento de KPIs con Wine Intelligence: evolución de ratings, sentimiento, tendencias</div>
+        </div>
+        <span class="priority-badge larga">Visión a Largo Plazo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 8 — CTA ===================== -->
+<section class="slide" id="slide-8">
+  <div class="bg-grain"></div>
+  <div class="bg-vignette"></div>
+  <div class="bg-glow"></div>
+
+  <div class="slide-inner">
+    <div class="cta-box">
+      <div class="cta-brand">Guardian of Wine · Carlos Águila</div>
+
+      <h2 class="cta-title">¿Listo para ser<br>el <em>destino</em><br>gastronómico?</h2>
+
+      <div class="gold-line center"></div>
+
+      <p class="cta-body">
+        20 años transformando la comunicación enoturística de bodegas, rutas del vino y destinos gastronómicos en España y Europa. Con la ventaja de <strong>Wine Intelligence App</strong> y una visión estratégica que va más allá del directorio.
+      </p>
+
+      <div class="cta-pills">
+        <div class="cta-pill">🏔️ Enoturismo de montaña</div>
+        <div class="cta-pill">📊 Wine Intelligence App</div>
+        <div class="cta-pill">🍷 Rutas gastronómicas</div>
+        <div class="cta-pill">✍️ Storytelling de territorio</div>
+        <div class="cta-pill">🎓 Formación para destinos</div>
+      </div>
+
+      <button class="cta-button" onclick="window.open('mailto:info@guardianofwine.com')">
+        <span>Solicitar Propuesta</span>
+        <div class="cta-divider"></div>
+        <span>→</span>
+      </button>
+
+      <div class="final-credits">
+        <span>GUARDIAN OF WINE</span>
+        <span style="opacity:0.3">·</span>
+        <span>AUDITORÍA ENOGASTRONÓMICA DIGITAL</span>
+        <span style="opacity:0.3">·</span>
+        <span>2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Slides setup
+  const slides = document.querySelectorAll('.slide');
+  const navDots = document.getElementById('navDots');
+  const progressBar = document.getElementById('progressBar');
+  const totalSlides = slides.length;
+
+  // Create nav dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Ir a sección ' + (i+1));
+    dot.addEventListener('click', () => slides[i].scrollIntoView({ behavior: 'smooth' }));
+    navDots.appendChild(dot);
+  });
+
+  // Intersection Observer for animations and nav dots
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const inner = entry.target.querySelector('.slide-inner');
+      if (entry.isIntersecting) {
+        if (inner) inner.classList.add('visible');
+        // Update nav dots
+        const idx = Array.from(slides).indexOf(entry.target);
+        document.querySelectorAll('.nav-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === idx);
+        });
+        // Update progress bar
+        updateProgress(idx);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+
+  function updateProgress(idx) {
+    const pct = ((idx + 1) / totalSlides) * 100;
+    progressBar.style.width = pct + '%';
+  }
+
+  // Animate score bars on visibility
+  const scoreObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.score-bar').forEach(bar => {
+          const width = bar.style.width;
+          bar.style.width = '0%';
+          setTimeout(() => { bar.style.transition = 'width 1.2s ease'; bar.style.width = width; }, 300);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  slides.forEach(s => scoreObserver.observe(s));
+
+  // Animate score ring
+  const ringObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const circle = document.getElementById('scoreCircle');
+        if (circle) {
+          circle.style.strokeDashoffset = '415';
+          circle.style.transition = 'stroke-dashoffset 0s';
+          setTimeout(() => {
+            circle.style.transition = 'stroke-dashoffset 1.5s ease';
+            circle.style.strokeDashoffset = '249';
+          }, 500);
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+
+  const slide0 = document.getElementById('slide-0');
+  if (slide0) ringObserver.observe(slide0);
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const current = Array.from(slides).findIndex(s => {
+      const rect = s.getBoundingClientRect();
+      return rect.top >= -50 && rect.top < window.innerHeight / 2;
+    });
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      if (current < slides.length - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+    }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // Init first slide
+  const firstInner = slides[0]?.querySelector('.slide-inner');
+  if (firstInner) setTimeout(() => firstInner.classList.add('visible'), 200);
+  progressBar.style.width = (1 / totalSlides * 100) + '%';
+</script>
+</body>
+</html>
